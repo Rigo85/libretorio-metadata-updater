@@ -6,8 +6,8 @@
         "test": "node --test tests/*.test.cjs",
         "start": "npm run serve",
         "serve": "node dist/server.js",
-        "debug": "nodemon --inspect-brk=0.0.0.0:9229 dist/server.js",
-        "watch-node": "nodemon dist/server.js",
+        "debug": "node --watch --inspect-brk=0.0.0.0:9229 dist/server.js",
+        "watch-node": "node --watch dist/server.js",
         "watch": "concurrently -k -p \"[{name}]\" -n \"TypeScript,Node\" -c \"cyan.bold,green.bold\" \"npm run watch-ts\" \"npm run watch-node\"",
         "watch-ts": "tsc -w",
         "build": "npm run build-ts && npm run lint && npm run copy-static-assets",
@@ -58,7 +58,6 @@
         "eslint": "^10.11.0",
         "eslint-plugin-jsdoc": "^64.5.4",
         "eslint-plugin-no-null": "^1.0.2",
-        "nodemon": "^3.0.1",
         "ts-node": "^10.9.1",
         "typescript": "~5.9.3",
         "@stylistic/eslint-plugin": "^5.10.0"
